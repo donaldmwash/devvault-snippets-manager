@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Braces, Search, Plus, Code2, FileText, Pin, Copy, Check, Trash2, Pencil, X, Download, Upload, Menu } from "lucide-react";
+import { Braces, Search, Plus, Code2, FileText, Pin, Copy, Check, Trash2, Pencil, X, Download, Upload } from "lucide-react";
 
 type Entry = { id:string; type:"snippet"|"note"; title:string; body:string; language:string; tags:string[]; pinned:boolean; updatedAt:string };
 const KEY="devvault.entries.v1";
@@ -15,7 +15,7 @@ const starters:Entry[]=[
 }`},
 {id:"2",type:"snippet",title:"Fetch with error handling",language:"JavaScript",tags:["api","fetch"],pinned:true,updatedAt:"2026-12-09",body:`async function getJSON(url) {
   const response = await fetch(url);
-  if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+  if (!response.ok) throw new Error("Request failed: " + response.status);
   return response.json();
 }`},
 {id:"3",type:"note",title:"React performance checklist",language:"Markdown",tags:["react","performance"],pinned:false,updatedAt:"2026-12-08",body:`## Before optimising
